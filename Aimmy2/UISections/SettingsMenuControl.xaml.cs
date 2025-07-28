@@ -190,6 +190,9 @@ namespace Aimmy2.Controls
                         if (connected)
                         {
                             LogManager.Log(LogLevel.Info, $"KMBox connected successfully to {ipAddress}:{port}", true, 3000);
+                            
+                            // Test KMBox by moving mouse in a 100 pixel square
+                            _ = Task.Run(async () => await TestKMBoxMovement());
                         }
                         else
                         {
@@ -413,6 +416,40 @@ namespace Aimmy2.Controls
         {
             await Task.Delay(500);
             _mainWindow!.uiManager.D_MouseMovementMethod!.DropdownBox.SelectedIndex = 0;
+        }
+
+        private async Task TestKMBoxMovement()
+        {
+            try
+            {
+                LogManager.Log(LogLevel.Info, "Testing KMBox with 100x100 pixel square movement...", true);
+                
+                // Wait a moment before starting
+                await Task.Delay(1000);
+                
+                // Move in a 100x100 pixel square pattern
+                // Right 100 pixels
+                await KMBoxMouse.MoveRelative(100, 0);
+                await Task.Delay(200);
+                
+                // Down 100 pixels  
+                await KMBoxMouse.MoveRelative(0, 100);
+                await Task.Delay(200);
+                
+                // Left 100 pixels
+                await KMBoxMouse.MoveRelative(-100, 0);
+                await Task.Delay(200);
+                
+                // Up 100 pixels (back to start)
+                await KMBoxMouse.MoveRelative(0, -100);
+                await Task.Delay(200);
+                
+                LogManager.Log(LogLevel.Info, "KMBox movement test completed successfully!", true, 2000);
+            }
+            catch (Exception ex)
+            {
+                LogManager.Log(LogLevel.Error, $"KMBox movement test failed: {ex.Message}", true, 3000);
+            }
         }
 
         public void UpdateImageSizeDropdown(string newSize)
