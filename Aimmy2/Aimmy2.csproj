@@ -84,6 +84,12 @@
     <PackageReference Include="XamlRadialProgressBar" Version="1.0.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="KMBox.NET">
+      <HintPath>KMBox.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 	<ItemGroup>
 		<Resource Include="Graphics\Fonts\akony.otf" />
 		<Resource Include="Graphics\Fonts\AtkinsonHyperlegible-Bold.ttf" />

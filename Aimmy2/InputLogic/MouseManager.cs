@@ -4,6 +4,7 @@ using Class;
 using MouseMovementLibraries.ddxoftSupport;
 using MouseMovementLibraries.RazerSupport;
 using MouseMovementLibraries.SendInputSupport;
+using MouseMovementLibraries.KMBoxSupport;
 using System.Drawing;
 using System.Runtime.InteropServices;
 
@@ -57,6 +58,10 @@ namespace InputLogic
                 case "ddxoft Virtual Input Driver":
                     mouseDownAction = () => DdxoftMain.ddxoftInstance.btn!(1);
                     mouseUpAction = () => DdxoftMain.ddxoftInstance.btn(2);
+                    break;
+                case "KMBox":
+                    mouseDownAction = () => Task.Run(() => KMBoxMouse.Click(true));
+                    mouseUpAction = () => Task.Run(() => KMBoxMouse.Click(false));
                     break;
                 default:
                     mouseDownAction = () => mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0);
@@ -170,6 +175,10 @@ namespace InputLogic
                     DdxoftMain.ddxoftInstance.movR!(xRecoil, yRecoil);
                     break;
 
+                case "KMBox":
+                    Task.Run(() => KMBoxMouse.MoveRelative(xRecoil, yRecoil));
+                    break;
+
                 default:
                     mouse_event(MOUSEEVENTF_MOVE, (uint)xRecoil, (uint)yRecoil, 0, 0);
                     break;
@@ -250,6 +259,10 @@ namespace InputLogic
 
                 case "ddxoft Virtual Input Driver":
                     DdxoftMain.ddxoftInstance.movR!(newPosition.X, newPosition.Y);
+                    break;
+
+                case "KMBox":
+                    Task.Run(() => KMBoxMouse.MoveRelative(newPosition.X, newPosition.Y));
                     break;
 
                 default:

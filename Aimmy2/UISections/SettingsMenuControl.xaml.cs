@@ -4,6 +4,7 @@ using Aimmy2.MouseMovementLibraries.GHubSupport;
 using Aimmy2.UILibrary;
 using MouseMovementLibraries.ddxoftSupport;
 using MouseMovementLibraries.RazerSupport;
+using MouseMovementLibraries.KMBoxSupport;
 using Other;
 using System.Diagnostics;
 using System.Windows;
@@ -154,6 +155,7 @@ namespace Aimmy2.Controls
                     uiManager.DDI_LGHUB = _mainWindow.AddDropdownItem(d, "LG HUB");
                     uiManager.DDI_RazerSynapse = _mainWindow.AddDropdownItem(d, "Razer Synapse (Require Razer Peripheral)");
                     uiManager.DDI_ddxoft = _mainWindow.AddDropdownItem(d, "ddxoft Virtual Input Driver");
+                    uiManager.DDI_KMBox = _mainWindow.AddDropdownItem(d, "KMBox");
 
                     // Setup handlers
                     uiManager.DDI_LGHUB.Selected += async (s, e) =>
@@ -172,6 +174,28 @@ namespace Aimmy2.Controls
                     {
                         if (!await DdxoftMain.Load())
                             await ResetToMouseEvent();
+                    };
+
+                    uiManager.DDI_KMBox.Selected += async (s, e) =>
+                    {
+                        LogManager.Log(LogLevel.Info, "Initializing KMBox connection...", true);
+                        
+                        // Default KMBox connection parameters - you can modify these as needed
+                        string ipAddress = "192.168.2.188";
+                        int port = 49228;
+                        string mac = "E8DDE466";
+                        
+                        bool connected = await KMBoxMouse.Initialize(ipAddress, port, mac);
+                        
+                        if (connected)
+                        {
+                            LogManager.Log(LogLevel.Info, $"KMBox connected successfully to {ipAddress}:{port}", true, 3000);
+                        }
+                        else
+                        {
+                            LogManager.Log(LogLevel.Error, $"Failed to connect to KMBox at {ipAddress}:{port}. Reverting to Mouse Event.", true, 5000);
+                            await ResetToMouseEvent();
+                        }
                     };
                 })
                 .AddDropdown("Screen Capture Method", d =>
