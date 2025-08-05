@@ -8,6 +8,8 @@ namespace MouseMovementLibraries.KMBoxSupport
     {
         private static KmBoxClient? _client;
         private static bool _isConnected = false;
+
+        private static float _mercy = 0.27f;
         
         public static async Task<bool> Initialize(string ipAddress, int port, string mac)
         {
@@ -66,7 +68,8 @@ namespace MouseMovementLibraries.KMBoxSupport
         public static async Task MoveRelative(int deltaX, int deltaY)
         {
             if (!IsConnected) return;
-            
+            deltaX = (int)(deltaX * _mercy);
+            deltaY = (int)(deltaY * _mercy);
             try
             {
                 await _client!.MouseMoveSimple((short)deltaX, (short)deltaY);
